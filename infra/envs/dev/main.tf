@@ -25,3 +25,15 @@ module "gke" {
   network_id    = module.network.network_id
   subnetwork_id = module.network.subnetwork_id
 }
+
+module "artifact_registry" {
+  source = "../../modules/artifact-registry"
+
+  location = var.region
+}
+
+module "workload_identity" {
+  source = "../../modules/workload-identity"
+
+  project_id = var.project_id
+}
