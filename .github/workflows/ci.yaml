@@ -93,6 +93,10 @@ jobs:
           source ci.env
           set +a
 
+          export AGENT_DOCKERFILE=src/agent/Dockerfile
+          export MCP_DOCKERFILE=src/mcp/Dockerfile
+          export OPAMP_SERVER_DOCKERFILE=src/opamp-server/Dockerfile
+
           services=(
             accounting ad cart checkout currency email flagd-ui
             fraud-detection frontend frontend-proxy image-provider
@@ -115,6 +119,41 @@ jobs:
 
             if [[ "$PUSH_IMAGES" == "true" ]]; then
               SOURCE_IMAGE="${IMAGE_NAME}:latest-${service}"
+              TARGET_IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${GAR_REPOSITORY}/${service}:${IMAGE_TAG}"
+
+              docker tag "$SOURCE_IMAGE" "$TARGET_IMAGE"
+              docker push "$TARGET_IMAGE"
+
+              echo "Pushed ${TARGET_IMAGE}"
+            fi
+          done
+
+          # Build additional application services
+          extra_services=(agent mcp opamp-server)
+
+          for service in "${extra_services[@]}"; do
+            echo "Building ${service}..."
+
+            compose_files=(
+              -f compose.yaml
+              -f compose.full.yaml
+            )
+
+            if [[ "$service" == "agent" || "$service" == "mcp" ]]; then
+              compose_files+=(-f compose.agent.yaml)
+            else
+              compose_files+=(-f compose.observability.yaml)
+            fi
+
+            docker buildx bake \
+              "${compose_files[@]}" \
+              --load \
+              --set "${service}.cache-from=type=gha,scope=${service}" \
+              --set "${service}.cache-to=type=gha,scope=${service},mode=max" \
+              "$service"
+
+            if [[ "$PUSH_IMAGES" == "true" ]]; then
+              SOURCE_IMAGE="${IMAGE_NAME}:${DEMO_VERSION}-${service}"
               TARGET_IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${GAR_REPOSITORY}/${service}:${IMAGE_TAG}"
 
               docker tag "$SOURCE_IMAGE" "$TARGET_IMAGE"
