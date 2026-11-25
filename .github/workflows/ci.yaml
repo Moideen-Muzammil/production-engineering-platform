@@ -148,8 +148,8 @@ jobs:
             if [[ "$service" == "agent" || "$service" == "mcp" || "$service" == "chatbot" ]]; then
               compose_files+=(-f compose.agent.yaml)
             else
-              compose_files+=(-f compose.observability.yaml)
-            fi
+              compose_files+=(-f compose.opamp.yaml)
+              fi
 
             docker buildx bake \
               "${compose_files[@]}" \

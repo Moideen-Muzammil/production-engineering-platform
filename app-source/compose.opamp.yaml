@@ -1,0 +1,32 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+
+# Dedicated build configuration for the OpAMP Server.
+
+services:
+  opamp-server:
+    image: ${IMAGE_NAME}:${DEMO_VERSION}-opamp-server
+    container_name: opamp-server
+    build:
+      context: ./
+      dockerfile: ${OPAMP_SERVER_DOCKERFILE}
+      args:
+        OPAMP_GO_REF: ${OPAMP_GO_REF}
+      cache_from:
+        - ${IMAGE_NAME}:${IMAGE_VERSION}-opamp-server
+    deploy:
+      resources:
+        limits:
+          memory: 65M
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4321/"]
+      start_period: 10s
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
