@@ -95,7 +95,13 @@ jobs:
 
           export AGENT_DOCKERFILE=src/agent/Dockerfile
           export MCP_DOCKERFILE=src/mcp/Dockerfile
+          export CHATBOT_DOCKERFILE=src/chatbot/Dockerfile
           export OPAMP_SERVER_DOCKERFILE=src/opamp-server/Dockerfile
+
+          export AGENT_PORT=8010
+          export MCP_PORT=8011
+          export CHATBOT_PORT=7860
+          export OPAMP_SERVER_HOST=opamp-server
 
           services=(
             accounting ad cart checkout currency email flagd-ui
@@ -129,7 +135,7 @@ jobs:
           done
 
           # Build additional application services
-          extra_services=(agent mcp opamp-server)
+          extra_services=(agent mcp chatbot opamp-server)
 
           for service in "${extra_services[@]}"; do
             echo "Building ${service}..."
@@ -139,7 +145,7 @@ jobs:
               -f compose.full.yaml
             )
 
-            if [[ "$service" == "agent" || "$service" == "mcp" ]]; then
+            if [[ "$service" == "agent" || "$service" == "mcp" || "$service" == "chatbot" ]]; then
               compose_files+=(-f compose.agent.yaml)
             else
               compose_files+=(-f compose.observability.yaml)
