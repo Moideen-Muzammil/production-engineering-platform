@@ -2,7 +2,7 @@
 default:
   image:
     repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform
-    tag: "5f4fbc9eae1cade616d053442d53252c075009d1"
+    tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
     pullPolicy: IfNotPresent
 
 opentelemetry-collector:
