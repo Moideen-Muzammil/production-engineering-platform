@@ -12,7 +12,7 @@ spec:
       targetRevision: 3.1.0
       helm:
         valueFiles:
-          - $values/observability/tempo-values.yml
+          - $values/gitops-config/observability/tempo-values.yml
 
     - repoURL: https://github.com/Moideen-Muzammil/production-engineering-platform.git
       targetRevision: main

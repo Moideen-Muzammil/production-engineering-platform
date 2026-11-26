@@ -12,7 +12,7 @@ spec:
       targetRevision: 18.13.8
       helm:
         valueFiles:
-          - $values/observability/loki-values.yaml
+          - $values/gitops-config/observability/loki-values.yaml
 
     - repoURL: https://github.com/Moideen-Muzammil/production-engineering-platform.git
       targetRevision: main

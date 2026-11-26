@@ -12,7 +12,7 @@ spec:
       targetRevision: 0.42.2
       helm:
         valueFiles:
-          - $values/values/otel-demo-values.yaml
+          - $values/gitops-config/values/otel-demo-values.yaml
 
     - repoURL: https://github.com/Moideen-Muzammil/production-engineering-platform.git
       targetRevision: main

@@ -12,7 +12,7 @@ spec:
       targetRevision: 13.2.7
       helm:
         valueFiles:
-          - $values/observability/grafana-values.yaml
+          - $values/gitops-config/observability/grafana-values.yaml
 
     - repoURL: https://github.com/Moideen-Muzammil/production-engineering-platform.git
       targetRevision: main
