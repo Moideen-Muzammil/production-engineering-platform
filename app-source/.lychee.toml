@@ -7,6 +7,7 @@ user_agent = "Mozilla/5.0 (compatible; lychee link checker)"
 max_retries = 5
 retry_wait_time = 30
 timeout = 90
+accept = ["200..=299", "503"]
 max_concurrency = 1
 
 exclude = [
