@@ -25,6 +25,9 @@ components:
     enabled: false
 
   accounting:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/accounting
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
     resources:
       requests:
         memory: 64Mi
@@ -32,18 +35,49 @@ components:
         memory: 160Mi
 
   ad:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/ad
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
     resources:
       requests:
         memory: 128Mi
       limits:
         memory: 300Mi
 
+  agent:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/agent
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  cart:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/cart
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  chatbot:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/chatbot
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
   checkout:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/checkout
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
     resources:
       requests:
         memory: 16Mi
       limits:
         memory: 32Mi
+
+  currency:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/currency
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  email:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/email
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
 
   flagd:
     resources:
@@ -55,8 +89,77 @@ components:
       - name: flagd-ui
         useDefault:
           env: true
+        imageOverride:
+          repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/flagd-ui
+          tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
         resources:
           requests:
             memory: 64Mi
           limits:
             memory: 250Mi
+
+  fraud-detection:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/fraud-detection
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  frontend:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/frontend
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  frontend-proxy:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/frontend-proxy
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  image-provider:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/image-provider
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  kafka:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/kafka
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  mcp:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/mcp
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  opamp-server:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/opamp-server
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  payment:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/payment
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  product-catalog:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/product-catalog
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  quote:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/quote
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  recommendation:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/recommendation
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  shipping:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/shipping
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
+  telemetry-docs:
+    imageOverride:
+      repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/telemetry-docs
+      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+
