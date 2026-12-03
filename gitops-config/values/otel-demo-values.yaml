@@ -91,7 +91,7 @@ components:
           env: true
         imageOverride:
           repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/flagd-ui
-          tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+          tag: "7c2e9bf344ce043f71a76d2a4fd9c384636fc736"
         resources:
           requests:
             memory: 64Mi

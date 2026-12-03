@@ -9,13 +9,19 @@ resource "google_project_iam_member" "gke_nodes" {
   member  = "serviceAccount:${google_service_account.gke_nodes.email}"
 }
 
+resource "google_project_iam_member" "gke_artifact_registry_reader" {
+  project = var.project_id
+  role    = "roles/artifactregistry.reader"
+  member  = "serviceAccount:${google_service_account.gke_nodes.email}"
+}
+
 resource "google_container_cluster" "gke" {
-  name     = "production-platform-gke"
-  location = "asia-south1-a"
+  name                = "production-platform-gke"
+  location            = "asia-south1-a"
   deletion_protection = false
 
   release_channel {
-  channel = "REGULAR"
+    channel = "REGULAR"
   }
 
   network    = var.network_id
@@ -24,8 +30,8 @@ resource "google_container_cluster" "gke" {
   networking_mode = "VPC_NATIVE"
 
   network_policy {
-  enabled  = true
-  provider = "CALICO"
+    enabled  = true
+    provider = "CALICO"
   }
 
   ip_allocation_policy {
