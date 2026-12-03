@@ -85,20 +85,17 @@ components:
         memory: 32Mi
       limits:
         memory: 75Mi
+
     sidecarContainers:
       - name: flagd-ui
         useDefault:
           env: true
-        env:
+        envOverrides:
           - name: SECRET_KEY_BASE
             valueFrom:
               secretKeyRef:
                 name: flagd-ui-secret
                 key: SECRET_KEY_BASE
-
-      - name: flagd-ui
-        useDefault:
-          env: true
         imageOverride:
           repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/flagd-ui
           tag: "7c2e9bf344ce043f71a76d2a4fd9c384636fc736"
