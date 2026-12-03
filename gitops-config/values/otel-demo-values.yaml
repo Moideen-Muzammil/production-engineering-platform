@@ -78,7 +78,7 @@ components:
     imageOverride:
       repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/email
       tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
-
+  
   flagd:
     resources:
       requests:
@@ -96,6 +96,15 @@ components:
               secretKeyRef:
                 name: flagd-ui-secret
                 key: SECRET_KEY_BASE
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: "http://$(OTEL_COLLECTOR_NAME):4318"
+
+          - name: FLAGD_UI_PORT
+            value: "4000"
+
+          - name: PHX_HOST
+            value: localhost
+
         imageOverride:
           repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/flagd-ui
           tag: "7c2e9bf344ce043f71a76d2a4fd9c384636fc736"
