@@ -1,3 +1,9 @@
+scrapeConfigs:
+  kubernetes-pods:
+    post_relabel_configs: |
+      - action: drop
+        source_labels: [__meta_kubernetes_pod_label_k8s_app]
+        regex: kube-dns
 server:
   replicaCount: 1
 
