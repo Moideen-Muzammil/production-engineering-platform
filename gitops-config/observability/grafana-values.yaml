@@ -25,10 +25,10 @@ datasources:
 
       - name: Tempo
         type: tempo
-        url: http://tempo.observability.svc.cluster.local
+        url: http://tempo.observability.svc.cluster.local:3200
         access: proxy
 
       - name: Loki
         type: loki
-        url: http://loki.observability.svc.cluster.local
+        url: http://loki.observability.svc.cluster.local:3100
         access: proxy
