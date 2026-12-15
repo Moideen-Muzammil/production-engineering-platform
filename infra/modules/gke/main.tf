@@ -28,7 +28,7 @@ resource "google_container_cluster" "gke" {
   subnetwork = var.subnetwork_id
 
   networking_mode = "VPC_NATIVE"
-  
+
   workload_identity_config {
     workload_pool = "${var.project_id}.svc.id.goog"
   }
@@ -57,5 +57,9 @@ resource "google_container_node_pool" "primary" {
   node_config {
     machine_type    = "e2-standard-4"
     service_account = google_service_account.gke_nodes.email
+
+    workload_metadata_config {
+      mode = "GKE_METADATA"
+    }
   }
 }
