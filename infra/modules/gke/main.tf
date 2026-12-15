@@ -28,6 +28,10 @@ resource "google_container_cluster" "gke" {
   subnetwork = var.subnetwork_id
 
   networking_mode = "VPC_NATIVE"
+  
+  workload_identity_config {
+    workload_pool = "${var.project_id}.svc.id.goog"
+  }
 
   network_policy {
     enabled  = true

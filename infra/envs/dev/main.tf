@@ -37,3 +37,9 @@ module "workload_identity" {
 
   project_id = var.project_id
 }
+
+module "eso_workload_identity" {
+  source = "../../modules/eso-workload-identity"
+
+  project_id = var.project_id
+}
