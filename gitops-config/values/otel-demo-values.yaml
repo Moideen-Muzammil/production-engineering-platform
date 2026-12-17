@@ -56,7 +56,7 @@ components:
   cart:
     imageOverride:
       repository: asia-south1-docker.pkg.dev/prod-eng-platform/production-platform/cart
-      tag: "7f12c89792144fd011ab7acdc334504c25cdfd5f"
+      tag: "f7dff40d13f2a3baae26a8bc90dd82709141fd16"
 
   chatbot:
     imageOverride:
