@@ -33,9 +33,10 @@ datasources:
         type: loki
         url: http://loki.observability.svc.cluster.local:3100
         access: proxy
-        derivedFields:
-          - name: TraceID
-            matcherRegex: 'TraceId:([a-fA-F0-9]{32})'
-            datasourceUid: tempo
-            url: '$${__value.raw}'
-            urlDisplayLabel: View Trace
+        jsonData:
+          derivedFields:
+            - name: TraceID
+              matcherRegex: 'TraceId:([a-fA-F0-9]{32})'
+              datasourceUid: tempo
+              url: '$${__value.raw}'
+              urlDisplayLabel: View Trace
