@@ -38,8 +38,16 @@ if (string.IsNullOrEmpty(valkeyAddress))
 }
 
 builder.Logging
+    .Configure(options =>
+        options.ActivityTrackingOptions =
+            ActivityTrackingOptions.TraceId |
+            ActivityTrackingOptions.SpanId |
+            ActivityTrackingOptions.ParentId)
     .AddOpenTelemetry(options => options.AddOtlpExporter())
-    .AddConsole();
+    .AddSimpleConsole(options =>
+    {
+        options.IncludeScopes = true;
+    });
 
 builder.Services.AddSingleton<ICartStore>(x =>
 {
