@@ -11,5 +11,13 @@ tempo:
       cpu: 250m
       memory: 512Mi
 
+  metricsGenerator:
+    enabled: true
+    remoteWriteUrl: "http://prometheus-server.observability.svc.cluster.local:80/api/v1/write"
+
+    processor:
+      span_metrics: {}
+      service_graphs: {}
+
 persistence:
   enabled: false
