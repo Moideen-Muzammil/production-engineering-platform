@@ -19,5 +19,12 @@ tempo:
       span_metrics: {}
       service_graphs: {}
 
+  overrides:
+    defaults:
+      metrics_generator:
+        processors:
+          - span-metrics
+          - service-graphs
+
 persistence:
   enabled: false
