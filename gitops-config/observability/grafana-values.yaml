@@ -1,3 +1,8 @@
+admin:
+  existingSecret: grafana-admin-secret
+  userKey: admin-user
+  passwordKey: admin-password
+
 replicas: 1
 
 automountServiceAccountToken: false
@@ -19,6 +24,7 @@ datasources:
     datasources:
       - name: Prometheus
         type: prometheus
+        uid: prometheus
         url: http://prometheus-server.observability.svc.cluster.local
         access: proxy
         isDefault: true
@@ -28,6 +34,17 @@ datasources:
         url: http://tempo.observability.svc.cluster.local:3200
         access: proxy
         uid: tempo
+        jsonData:
+          tracesToMetrics:
+            datasourceUid: prometheus
+            spanStartTimeShift: '-2m'
+            spanEndTimeShift: '2m'
+            tags:
+              - key: service.name
+                value: service
+            queries:
+              - name: Calls per second
+                query: 'sum(rate(traces_spanmetrics_calls_total{$$__tags}[5m]))'
 
       - name: Loki
         type: loki
