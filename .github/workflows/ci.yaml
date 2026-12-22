@@ -4,8 +4,13 @@ name: CI Pipeline
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'gitops-config/**'
+
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'gitops-config/**'
 
 permissions:
   contents: read
