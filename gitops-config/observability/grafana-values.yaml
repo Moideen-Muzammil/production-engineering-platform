@@ -57,3 +57,11 @@ datasources:
               datasourceUid: tempo
               url: '$${__value.raw}'
               urlDisplayLabel: View Trace
+
+sidecar:
+  dashboards:
+    enabled: true
+    label: grafana_dashboard
+    labelValue: "1"
+    searchNamespace: observability
+    folder: /tmp/dashboards
