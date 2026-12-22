@@ -5,7 +5,7 @@ admin:
 
 replicas: 1
 
-automountServiceAccountToken: false
+automountServiceAccountToken: true
 
 resources:
   requests:
