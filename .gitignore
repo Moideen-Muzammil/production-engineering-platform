@@ -8,3 +8,15 @@
 .env
 .env.*
 !.env.example
+
+# local test files
+/demo-values*.yaml
+/prometheus-values*.yaml
+/prometheus/
+/rendered-*.yaml
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
