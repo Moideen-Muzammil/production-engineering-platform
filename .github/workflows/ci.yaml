@@ -6,11 +6,19 @@ on:
     branches: [main]
     paths-ignore:
       - 'gitops-config/**'
+      - 'README.md'
+      - 'LEARNINGS.md'
+      - 'ADRs/**'
+      - '.gitignore'
 
   pull_request:
     branches: [main]
     paths-ignore:
       - 'gitops-config/**'
+      - 'README.md'
+      - 'LEARNINGS.md'
+      - 'ADRs/**'
+      - '.gitignore'
 
 permissions:
   contents: read

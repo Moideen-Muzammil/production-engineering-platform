@@ -1,22 +1,18 @@
 # Production Engineering Platform
 
-A production-grade DevOps/SRE platform demonstrating secure CI/CD, GitOps, progressive delivery, observability, policy enforcement, disaster recovery, and chaos engineering.
+A hands-on DevOps/SRE project that runs the OpenTelemetry Demo application on Google Kubernetes Engine (GKE).
 
-## Project Goal
+## What is built
 
-Build a platform that can take a containerized application from a Git commit to production while providing:
+- Infrastructure provisioned with Terraform
+- CI with GitHub Actions and GitOps-based CD with Argo CD
+- Monorepo for application, infrastructure and GitOps configuration
+- Custom observability stack (Prometheus, Loki, Tempo, Grafana) replacing the demo's default one
+- Basic metrics and RED (Rate, Errors, Duration) dashboards
+- Correlation from logs to traces and from traces to metrics
+- Secrets synced from Google Secret Manager using External Secrets Operator
 
-- Secure software supply chain
-- Automated CI/CD
-- Pull-based GitOps
-- Progressive delivery with automated rollback
-- Metrics, logs, and traces
-- SLOs and alerting
-- Kubernetes policy enforcement
-- Secure secret management
-- Backup and disaster recovery
-- Chaos engineering
-- Operational documentation and postmortems
+> Status: work in progress. Planned features are listed in the Roadmap.
 
 ## Architecture
 
@@ -27,121 +23,57 @@ Developer
 GitHub
     |
     v
-CI Pipeline
-    |
-    +--> Test
-    +--> Build
-    +--> Security Scan
-    +--> SBOM
-    +--> Sign Image
+GitHub Actions: validate -> build images -> push
     |
     v
-Container Registry
-    |
-    v
-GitOps Configuration
-    |
-    v
-Argo CD
-    |
-    v
-Kubernetes
-    |
-    v
-Argo Rollouts
-    |
-    +--> Canary
-    +--> Metrics Analysis
-    +--> Automatic Rollback
-    |
-    v
-Production
+Google Artifact Registry
 
+You update image tags in gitops-config/ --> Argo CD --> GKE
 ```
-
 ## Observability
 
-The platform uses an OpenTelemetry-based observability stack to collect, store, query, and visualize application telemetry.
-
-### Architecture
-
 ```text
+App traces and metrics --> OpenTelemetry Collector --> Tempo (traces)
+                                                   --> Prometheus (metrics)
 
-Application / OpenTelemetry Demo
-              |
-              v
-     OpenTelemetry Collector
-              |
-       +------+------+
-       |      |      |
-       v      v      v
-  Prometheus  Loki   Tempo
-   Metrics    Logs   Traces
-       |      |      |
-       +------+------+
-              |
-              v
-           Grafana
-              |
-              v
-       Dashboards / Alerts
+Pod logs --> Grafana Alloy --> Loki
 
+Tempo, Prometheus, Loki --> Grafana
 ```
 
-#### Components
+- Basic metrics and RED dashboards in Grafana
+- Logs to traces: open a trace from a log line
+- Traces to metrics: open the call rate from a trace
 
-- OpenTelemetry Collector: Receives telemetry through OTLP and routes traces and metrics to their respective backends.
+## Known limitations
 
-- Prometheus: Stores and queries metrics.
-
-- Loki: Stores and queries logs.
-
-- Tempo: Stores and queries distributed traces.
-
-- Grafana Alloy: Collects Kubernetes pod logs and forwards them to Loki.
-
-- Grafana: Provides a unified interface for visualizing metrics, logs, and traces.
-
-
-### Current Implementation Status
-
-- Helm-based application configurations are maintained in Git.
-
-- Argo CD is configured to manage the observability applications.
-
-- Helm templates and Collector/Alloy configurations have been validated locally.
-
-- Live-cluster deployment, telemetry flow, dashboards, alerting, and end-to-end runtime behavior remain to be verified.
-
-### Known Limitations
-
-- Loki and Tempo persistence are disabled in the current learning configuration. Data may be lost when their pods are recreated.
-
-- Loki authentication is disabled; this configuration is intended for a controlled learning environment, not direct production exposure.
-
-- Resource requests and limits are intentionally modest, and the deployment has not been load-tested.
+- Loki and Tempo persistence are disabled, so data can be lost when pods are recreated.
+- Loki authentication is disabled. This is a learning setup, not for public exposure.
+- Resource requests and limits are modest, and the system is not load-tested.
+- Image tags are updated manually; CI does not yet update the GitOps config.
 
 ## Repository structure
 
+```text
 production-engineering-platform/
-│
-├── app-source/          # Application source
-├── infra/               # Infrastructure as Code
-├── gitops-config/       # Kubernetes/GitOps configuration
-├── ADRs/                # Architecture Decision Records
-├── docs/                # Architecture, operations and troubleshooting
-├── LEARNINGS.md         # Engineering lessons and interview notes
+├── app-source/       # Application source
+├── infra/            # Terraform code
+├── gitops-config/    # Argo CD apps and Helm values
+├── ADRs/             # Architecture Decision Records
+├── LEARNINGS.md      # Engineering lessons
 └── README.md
+```
 
+## Roadmap
 
-## Engineering Principles
+- Code, dependency and image scanning in CI
+- Helm lint in CI
+- SBOM generation and image signing
+- Automatic image tag updates in the GitOps config
+- Progressive delivery and automated rollback with Argo Rollouts
+- SLOs and alerting
+- Kubernetes policy enforcement
+- Backup and disaster recovery
+- Chaos engineering
+- Runbooks and postmortems
 
-- Everything as code
-- Git is the source of truth
-- No manual production deployments
-- No plaintext secrets in Git
-- Security is integrated into the delivery pipeline
-- Infrastructure is reproducible
-- Production changes are observable
-- Failures should be tested deliberately
-- Architecture decisions are documented
