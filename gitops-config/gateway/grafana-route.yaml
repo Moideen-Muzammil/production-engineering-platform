@@ -8,7 +8,7 @@ spec:
     - name: public-gateway
       namespace: otel-demo
   hostnames:
-    - grafana.136.81.236.181.nip.io/
+    - grafana.136.81.236.181.nip.io
   rules:
     - backendRefs:
         - name: grafana     
