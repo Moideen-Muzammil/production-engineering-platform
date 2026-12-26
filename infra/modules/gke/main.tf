@@ -24,6 +24,10 @@ resource "google_container_cluster" "gke" {
     channel = "REGULAR"
   }
 
+  gateway_api_config {
+    channel = "CHANNEL_STANDARD"
+  }
+
   network    = var.network_id
   subnetwork = var.subnetwork_id
 
