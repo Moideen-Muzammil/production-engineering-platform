@@ -45,12 +45,35 @@ Tempo, Prometheus, Loki --> Grafana
 - Logs to traces: open a trace from a log line
 - Traces to metrics: open the call rate from a trace
 
+## Exposing apps (Gateway API)
+
+```text
+Browser --> DNS --> Application Load Balancer --> pods
+
+Git --> Argo CD --> Gateway, HTTPRoute --> GKE Gateway controller --> Load Balancer
+```
+
+- Gateway API is enabled through Terraform (`infra/modules/gke`)
+- One public load balancer is shared, with hostname-based routing
+- Public routes: demo shop and Grafana
+- Prometheus, Loki and Tempo have no public route
+- Manifests are in `gitops-config/gateway/`
+
+The load balancer IP differs in every environment. Get it with:
+
+```bash
+kubectl get gateway -n otel-demo
+```
+
+Then replace the IP in the `hostnames` of each `*-route.yaml`, commit and push. The URLs look like `http://shop.<LB-IP>.nip.io` and `http://grafana.<LB-IP>.nip.io`.
+
 ## Known limitations
 
 - Loki and Tempo persistence are disabled, so data can be lost when pods are recreated.
 - Loki authentication is disabled. This is a learning setup, not for public exposure.
 - Resource requests and limits are modest, and the system is not load-tested.
 - Image tags are updated manually; CI does not yet update the GitOps config.
+- The shop and Grafana are exposed over plain HTTP. Run this only for short practice sessions.
 
 ## Repository structure
 
