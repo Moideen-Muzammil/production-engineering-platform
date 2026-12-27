@@ -75,6 +75,22 @@
       "datasource": {"type": "prometheus", "uid": "prometheus"},
       "gridPos": {"h": 8, "w": 24, "x": 0, "y": 19},
       "targets": [{"refId": "A", "expr": "sum by (namespace, pod) (increase(kube_pod_container_status_restarts_total[1h])) > 0", "legendFormat": "{{namespace}}/{{pod}}"}]
+    },
+        {
+      "id": 11, "title": "Top 5 Pods by CPU (cores)", "type": "bargauge",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 27},
+      "options": {"orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "fieldConfig": {"defaults": {"decimals": 2, "color": {"mode": "fixed", "fixedColor": "blue"}}, "overrides": []},
+      "targets": [{"refId": "A", "instant": true, "expr": "topk(5, sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container!=\"\", container!=\"POD\"}[5m])))", "legendFormat": "{{namespace}}/{{pod}}"}]
+    },
+    {
+      "id": 12, "title": "Top 5 Pods by Memory", "type": "bargauge",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 27},
+      "options": {"orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "fieldConfig": {"defaults": {"unit": "bytes", "color": {"mode": "fixed", "fixedColor": "purple"}}, "overrides": []},
+      "targets": [{"refId": "A", "instant": true, "expr": "topk(5, sum by (namespace, pod) (container_memory_working_set_bytes{container!=\"\", container!=\"POD\"}))", "legendFormat": "{{namespace}}/{{pod}}"}]
     }
   ]
 }
