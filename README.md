@@ -57,6 +57,12 @@ Shows cluster health, capacity, per-node trends and the top pods by CPU and memo
 
 The restart history includes a real fix: the Argo CD ApplicationSet controller was in `CrashLoopBackOff` because its CRD was missing.
 
+### RED dashboard
+
+Shows request rate, errors and P95 latency for each service.
+
+![RED dashboard](docs/images/RED-Dashboard.png)
+
 ## Exposing apps (Gateway API)
 
 ```text
