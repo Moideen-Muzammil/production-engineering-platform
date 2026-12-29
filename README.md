@@ -45,6 +45,18 @@ Tempo, Prometheus, Loki --> Grafana
 - Logs to traces: open a trace from a log line
 - Traces to metrics: open the call rate from a trace
 
+### Cluster overview dashboard
+
+Shows cluster health, capacity, per-node trends and the top pods by CPU and memory. It was briefly scaled to 3 nodes for these screenshots.
+
+![Cluster overview 1](docs/images/cluster-overview.png)
+
+![Cluster overview 2](docs/images/cluster-overview-1.png)
+
+![Cluster overview 3](docs/images/cluster-overview-2.png)
+
+The restart history includes a real fix: the Argo CD ApplicationSet controller was in `CrashLoopBackOff` because its CRD was missing.
+
 ## Exposing apps (Gateway API)
 
 ```text
